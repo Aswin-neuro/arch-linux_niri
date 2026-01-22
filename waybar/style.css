@@ -1,0 +1,53 @@
+* {
+    font-family: "JetBrainsMono Nerd Font", "FontAwesome";
+    font-size: 14px; /* Smaller font = Thinner bar */
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background: rgba(26, 27, 38, 0.5);
+    color: #c0caf5;
+}
+
+/* Container for modules */
+.modules-left,
+.modules-center,
+.modules-right {
+    background: rgba(0, 15, 50, .7);
+    margin: 1px 2px;   /* Minimal vertical margin */
+    padding: 0 1px;
+    border-radius: 5px;
+}
+
+/* Individual Module Spacing */
+#clock, #battery, #cpu, #memory, #network, #pulseaudio, #backlight, #tray {
+    padding: 0 6px;
+    margin: 1;
+}
+
+/* Workspaces - Scale down from 15pt to fit thin bar */
+#workspaces button {
+    background: transparent;
+    font-weight: 700;
+    font-size: 11px;
+    color: #c0caf5;
+    padding: 1 2px;
+}
+
+#workspaces button.active {
+    background: #25104d;
+    color: #ffffff;
+}
+
+/* Hover effects */
+#clock:hover, #battery:hover, #cpu:hover, #memory:hover, 
+#network:hover, #pulseaudio:hover, #backlight:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Space out the icon and the value slightly */
+span {
+    padding-right: 3px;
+}
