@@ -1,0 +1,13 @@
+[2026-02-03 14:03:21.705] [info] Using configuration file /home/aswin/.config/waybar/config.jsonc
+[2026-02-03 14:03:21.707] [info] Discovered appearance 'dark'
+[2026-02-03 14:03:21.724] [info] Using CSS file /home/aswin/.config/waybar/style.css
+
+(waybar:9201): Gtk-WARNING **: 14:03:21.724: Theme parsing error: style.css:27:13: Not using units is deprecated. Assuming 'px'.
+
+(waybar:9201): Gtk-WARNING **: 14:03:21.724: Theme parsing error: style.css:36:14: Not using units is deprecated. Assuming 'px'.
+[2026-02-03 14:03:21.728] [info] Niri IPC starting
+[2026-02-03 14:03:21.728] [warning] 'swap-icon-label' must be a bool.
+[2026-02-03 14:03:21.849] [info] Bar configured (width: 1920, height: 24) for output: eDP-2
+registry: adding output 42
+calculated sun trajectory: polar night
+setting temperature to 4000 K

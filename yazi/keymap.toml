@@ -1,10 +1,26 @@
 # A TOML linter such as https://taplo.tamasfe.dev/ can use this schema to validate your config.
 # If you encounter any issues, please make an issue at https://github.com/yazi-rs/schemas.
-"$schema" = "https://yazi-rs.github.io/schemas/keymap.json"
+#"$schema" = "https://yazi-rs.github.io/schemas/keymap.json"
 
 [mgr]
 
 keymap = [
+
+	# Goto
+  { on = [ "g", "s" ],run = "cd ~/Pictures/Screenshots/", desc = 'Screenshots'},
+	{ on = [ "g", "2" ],run = "cd ~/Documents/acads/sem_8", desc = "Go sem" },
+  { on = [ "g", "1" ],run = "cd ~/ml_proj/", desc = 'ml_proj'  },
+	{ on = [ "g", "h" ],run = "cd ~",             desc = "Go home" },
+	{ on = [ "g", "c" ],run = "cd ~/.config",     desc = "Go config" },
+	{ on = [ "g", "<Space>" ], run = "cd --interactive", desc = "cmd jump" },
+ 	{ on = [ "g", "p" ],run = "cd ~/Pictures", desc = "Go pictures" },
+	{ on = [ "g", "d" ],run = "cd ~/Downloads", desc = "Go downloads" },
+	{ on = [ "g", "m" ],run = "cd ~/Music", desc = " Go music"},
+	{ on = [ "g", "y" ],run = "cd ~/.config/yazi", desc = " Go yazi"},
+  { on = [ "g", "n" ],run = "cd ~/.config/niri", desc = " Go niri"},
+  # Tabs
+	{ on = "t", run = "tab_create --current", desc = "Create a new tab with CWD" },
+
 	{ on = "<Esc>", run = "escape",             desc = "Exit visual mode, clear selected, or cancel search" },
 	{ on = "<C-[>", run = "escape",             desc = "Exit visual mode, clear selected, or cancel search" },
 	{ on = "q",     run = "quit",               desc = "Quit the process" },
@@ -127,12 +143,17 @@ keymap = [
 	{ on = [ "g", "h" ],       run = "cd ~",             desc = "Go home" },
 	{ on = [ "g", "c" ],       run = "cd ~/.config",     desc = "Go config" },
 	{ on = [ "g", "<Space>" ], run = "cd --interactive", desc = "cmd jump" },
- 	{ on = [ "g", "p" ],	   run = "cd ~/Pictures", desc = "Go pictures" },
-	{ on = [ "g", "d" ],       run = "cd ~/Downloads", desc = "Go downloads" },
-	{ on = [ "g", "s" ],       run = "cd ~/Documents/acads/sem_8", desc = "Go sem" },
-	{ on = [ "g", "m" ], 	   run = "cd ~/Music", desc = " Go music"},
+ 	{ on = [ "g", "p" ],	   run = "cd /mnt/VAULT/Pictures", desc = "Go pictures" },
+	{ on = [ "g", "d" ],       run = "cd /mnt/VAULT/Downloads", desc = "Go downloads" },
+	{ on = [ "g", "t" ],       run = "cd /mnt/VAULT/Documents/Thesis-2026", desc = "Go thesis" },
+	{ on = [ "g", "g" ], 	   run = "cd /home/aswin/Documents/git", desc = " Git goo"},
 	{ on = [ "g", "y" ], 	   run = "cd ~/.config/yazi", desc = " Go yazi"},
   { on = [ "g", "n" ], 	   run = "cd ~/.config/niri", desc = " Go niri"},
+  { on = [ "g", "r" ], 	   run = "cd ~/rl_projects/rl_algos/", desc = " Go rl"},
+  { on = [ "g", "s" ], 	   run = "cd /mnt/VAULT/Pictures/Screenshots", desc = " Go ss"},
+  { on = [ "g", "o" ], 	   run = "cd /mnt/VAULT/Documents/obsidian_vaults", desc = " Go obsidian"},
+  { on = [ "g", "v" ], 	   run = "cd /mnt/VAULT/Videos", desc = " Go vids"},
+  
   # Tabs
 	{ on = "t", run = "tab_create --current", desc = "Create a new tab with CWD" },
 

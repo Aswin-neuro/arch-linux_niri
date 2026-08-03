@@ -3,6 +3,7 @@
 // Check the wiki for a full description of the configuration:
 // https://yalter.github.io/niri/Configuration:-Introduction
 
+// I
 // Input device configuration.
 // Find the full list of options on the wiki:
 // https://yalter.github.io/niri/Configuration:-Input
@@ -13,21 +14,25 @@ hotkey-overlay { skip-at-startup; }
 //spawn-at-startup "swww" "img" "--outputs" "eDP-1" "/home/aswin/Pictures/wallpapers/astro/gal5.jpg"
 // Make the backdrop a dark gray.
 overview {
-  backdrop-color "#000000"
+  backdrop-color "transparent"
+  workspace-shadow{
+    off
+  }
+  zoom 0.50
 }
 
 
-//layer-rule {
-//  match namespace="^swww-daemon$"
-//  place-within-backdrop true
-//}
+layer-rule {
+  match namespace="^awww-daemon$"
+  place-within-backdrop true
+}
 
 input {
     keyboard {
         xkb {
             // You can set rules, model, layout, variant and options.
             // For more information, see xkeyboard-config(7).
-
+            //options "caps:swapescape"
             // For example:
             // layout "us,ru"
             // options "grp:win_space_toggle,compose:ralt,ctrl:nocaps"
@@ -37,7 +42,10 @@ input {
         // Enable numlock on startup, omitting this setting disables it.
         numlock
     }
-
+    
+    //tablet{
+    //  map-to-output "eDP-2"
+    //}
     // All commented-out settings here are examples, not defaults.
     touchpad {
         // off
@@ -88,12 +96,19 @@ output "eDP-1" {
     // normal, 90, 180, 270, flipped, flipped-90, flipped-180 and flipped-270.
     transform "normal"
     // Position of the output in the global coordinate space.
-    position x=1280 y=0
+    position x=0 y=0
+}
+
+output "HDMI-A-1" {
+  mode "1920x1080@74.973"
+  position x=1920 y=0
+  scale 1.0
 }
 
 // Settings that influence how windows are positioned and sized.
 layout {
-    gaps 5
+    background-color "transparent"
+    gaps 2
 
     // When to center a column when changing focus, options are:
     // - "never", default behavior, focusing an off-screen column will keep at the left
@@ -107,8 +122,8 @@ layout {
         // For example, you can perfectly fit four windows sized "proportion 0.25" on an output.
         // The default preset widths are 1/3, 1/2 and 2/3 of the output.
         proportion 0.5
-        proportion 0.66667
         proportion 0.33334
+        proportion 0.66667
 
         // Fixed sets the width in logical pixels exactly.
         // fixed 1920
@@ -128,7 +143,7 @@ layout {
     focus-ring {
         //off
         width 1.5
-        active-color "#7fc8ff"
+        active-color "#41c9eb"
         inactive-color "#f52977"
         // active-gradient from="#80c8ff" to="#c7ff7f" angle=45
         // To do that, set relative-to="workspace-view".
@@ -172,26 +187,27 @@ layout {
 
 // This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-at-startup "waybar"
+spawn-at-startup "mako"
 spawn-at-startup "kitty"
-spawn-at-startup "obsidian"
-spawn-at-startup "swww-daemon"
-spawn-at-startup "swww" "img" "/home/aswin/Pictures/wallpapers/background/30.jpg"
-spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 
+spawn-at-startup "awww-daemon"
+spawn-at-startup "awww" "img" "/mnt/VAULT/Pictures/wallpapers/background/samurai.jpg"
+spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+spawn-at-startup "obsidian"
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
 // spawn scripts 
 // spawn-sh-at-startup "qs -c ~/.config/niri/scripts/swww-random.sh" ~/Pictures/wallpapers/astro/
 spawn-sh-at-startup "qs -c ~/.config/niri/scripts/sleep.sh"
 
-screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
-// Animation settings.
+screenshot-path "/mnt/VAULT/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+/// Animation settings.
 animations {
     // Uncomment to turn off all animations.
     // off
 
     // Slow down all animations by this factor. Values below 1 speed them up instead.
-    // slowdown 3.0
+    //slowdown 1.3
 }
 
 // Window rules let you adjust behavior for individual windows.
@@ -199,8 +215,8 @@ animations {
 window-rule {
     match app-id="MateEngineX.x86_64"
     open-floating true
-    //default-column-width { proportion 1.0; }
-    default-floating-position x=20 y=20 relative-to="bottom-right"
+    default-column-width { proportion 0.4; }
+    default-floating-position x=10 y=10 relative-to="bottom-right"
     // Ensure it doesn't get focus or block your work
     focus-ring { off; }
     border { off; }
@@ -255,8 +271,7 @@ binds {
     Super+O hotkey-overlay-title="Run an Application: obsidian" {spawn "obsidian"; }
     Super+E hotkey-overlay-title="Run an Application:file manager" {spawn "nemo"; }
     Mod+Z {spawn "wofi" "--show" "drun"; }
-    Mod+Shift+S {spawn "sh" "-c" "grim -g \"$(slurp)\" /home/aswin/Pictures/Screenshots/$(date +'%s_grim.png')"; }
- 
+    Mod+Shift+S { spawn "sh" "-c" "FILE=\"/mnt/VAULT/Pictures/Screenshots/$(date +'%s_ss.png')\"; grim -g \"$(slurp)\" \"$FILE\" && wl-copy < \"$FILE\""; }
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
 
@@ -290,14 +305,14 @@ binds {
     Mod+K     { focus-window-up; }
     Mod+L     { focus-column-right; }
 
-    Mod+Ctrl+Left  { move-column-left; }
-    Mod+Ctrl+Down  { move-window-down; }
-    Mod+Ctrl+Up    { move-window-up; }
-    Mod+Ctrl+Right { move-column-right; }
-    Mod+Ctrl+H     { move-column-left; }
-    Mod+Ctrl+J     { move-window-down; }
-    Mod+Ctrl+K     { move-window-up; }
-    Mod+Ctrl+L     { move-column-right; }
+    Mod+Shift+Left  { move-column-left; }
+    Mod+Shift+Down  { move-window-down; }
+    Mod+Shift+Up    { move-window-up; }
+    Mod+Shift+Right { move-column-right; }
+    Mod+Shift+H     { move-column-left; }
+    Mod+Shift+J     { move-window-down; }
+    Mod+Shift+K     { move-window-up; }
+    Mod+Shift+L     { move-column-right; }
 
     // Alternative commands that move across workspaces when reaching
     // the first or last window in a column.
@@ -311,14 +326,14 @@ binds {
     Mod+Ctrl+Home { move-column-to-first; }
     Mod+Ctrl+End  { move-column-to-last; }
 
-    Mod+Shift+Left  { focus-monitor-left; }
-    Mod+Shift+Down  { focus-monitor-down; }
-    Mod+Shift+Up    { focus-monitor-up; }
-    Mod+Shift+Right { focus-monitor-right; }
-    Mod+Shift+H     { focus-monitor-left; }
-    Mod+Shift+J     { focus-monitor-down; }
-    Mod+Shift+K     { focus-monitor-up; }
-    Mod+Shift+L     { focus-monitor-right; }
+    Mod+Ctrl+Left  { focus-monitor-left; }
+    Mod+Ctrl+Down  { focus-monitor-down; }
+    Mod+Ctrl+Up    { focus-monitor-up; }
+    Mod+Ctrl+Right { focus-monitor-right; }
+    Mod+Ctrl+H     { focus-monitor-left; }
+    Mod+Ctrl+J     { focus-monitor-down; }
+    Mod+Ctrl+K     { focus-monitor-up; }
+    Mod+Ctrl+L     { focus-monitor-right; }
 
     Mod+Shift+Ctrl+Left  { move-column-to-monitor-left; }
     Mod+Shift+Ctrl+Down  { move-column-to-monitor-down; }
