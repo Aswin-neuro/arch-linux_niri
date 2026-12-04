@@ -1,6 +1,11 @@
 # Arch Linux Niri Configuration
 
 A personal collection of configuration files for an Arch Linux desktop built around the Niri Wayland compositor. It brings together window-management, appearance, shell, terminal, media, and editor settings for a keyboard-driven desktop workflow.
+## Personal additions
+1. Fish functions:
+- converting video to compressed formats using ffmpeg.
+- bulk delete files based on formats 
+   
 
 ## What it includes
 
