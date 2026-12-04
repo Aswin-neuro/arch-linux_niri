@@ -2,10 +2,20 @@
 
 A personal collection of configuration files for an Arch Linux desktop built around the Niri Wayland compositor. It brings together window-management, appearance, shell, terminal, media, and editor settings for a keyboard-driven desktop workflow.
 ## Personal additions
-1. Fish functions:
-- converting video to compressed formats using ffmpeg.
-- bulk delete files based on formats 
-   
+**Fish Functions**
+
+conv - editor friendly output format conversion of videos
+
+deldup - delete duplicate files, i think it asks you the extension u wanna delete.
+
+renum - renames all the files in a folder, if it has numbering like file1, file2xyzx into simple 1, 2, 3, 4
+especially useful when editing and you have bunch of clips downloaded in messy names.
+
+deletefil - delete files with specified extension : used to delete the raw files after converting to useful formats
+
+wav2opus - converts uncompressed loseless to lossy but good quality format.
+
+
 
 ## What it includes
 
