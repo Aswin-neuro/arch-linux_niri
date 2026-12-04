@@ -1,7 +1,7 @@
 # Arch Linux Niri Configuration
 
 Beautiful aint it!?
-<img width="1280" height="723" alt="niri1" src="https://github.com/user-attachments/assets/0cc10db3-1462-41fb-a160-169c998fb0f9" />
+<img width="1280" height="729" alt="niri2" src="https://github.com/user-attachments/assets/87c9e929-1112-4a86-826c-5cab30badc93" />
 
 
 A personal collection of configuration files for an Arch Linux desktop built around the Niri Wayland compositor. It brings together window-management, appearance, shell, terminal, media, and editor settings for a keyboard-driven desktop workflow.
