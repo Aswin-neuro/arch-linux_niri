@@ -1,6 +1,6 @@
 # Arch Linux Niri Configuration
 
-Beautiful aint it!?
+Beautiful!, aint it?
 <img width="1280" height="729" alt="niri2" src="https://github.com/user-attachments/assets/87c9e929-1112-4a86-826c-5cab30badc93" />
 
 
